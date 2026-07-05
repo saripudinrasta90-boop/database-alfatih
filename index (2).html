@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMS Internal - Dashboard Sistem Manajemen Terpadu</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0A1D37',
+                            blue: '#1A3E6C',
+                            accent: '#F3A812', /* Premium Gold */
+                            accentHover: '#D48E06',
+                            cream: '#F4F7FC',
+                            lightBlue: '#B0C4DE',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbar to look sleek */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F7FC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B0C4DE;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1A3E6C;
+        }
+    </style>
+</head>
+<body class="h-full font-sans antialiased text-slate-800 flex flex-col md:flex-row overflow-hidden">
+
+    <!-- SIDEBAR FOR DESKTOP -->
+    <aside class="hidden md:flex md:flex-shrink-0 flex-col w-64 bg-brand-navy text-white h-full border-r border-white/10">
+        <!-- Logo & Branding Header -->
+        <div class="flex items-center space-x-3 p-6 border-b border-white/10">
+            <div class="bg-white p-1 rounded-xl shadow-md flex-shrink-0">
+                <img src="https://res.cloudinary.com/dxvvz7anw/image/upload/v1782403191/copy_of_7ea6f5b6-55a4-4bfb-a7ac-6d506cb3254d_dzjwuo.jpg" 
+                     alt="Logo AMS" 
+                     class="h-8 w-8 object-contain rounded-lg">
+            </div>
+            <div>
+                <span class="block text-sm font-black tracking-wider leading-none">PT ALFATIH</span>
+                <span class="block text-[9px] text-brand-lightBlue uppercase tracking-widest mt-0.5 font-bold">Mitra Sentosa</span>
+            </div>
+        </div>
+
+        <!-- Sidebar Navigation links -->
+        <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-chart-pie text-lg"></i>
+                <span>Ringkasan (Dashboard)</span>
+            </button>
+            <button onclick="switchTab('karyawan')" id="nav-karyawan" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-users text-lg"></i>
+                <span>Manajemen Karyawan</span>
+            </button>
+            <button onclick="switchTab('klien')" id="nav-klien" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-handshake text-lg"></i>
+                <span>Mitra &amp; Klien</span>
+            </button>
+            <button onclick="switchTab('penempatan')" id="nav-penempatan" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                <span>Alokasi Penempatan</span>
+            </button>
+            <button onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-calendar-check text-lg"></i>
+                <span>Kehadiran / Absensi</span>
+            </button>
+            <button onclick="switchTab('payroll')" id="nav-payroll" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                <i class="fa-solid fa-wallet text-lg"></i>
+                <span>Penggajian (Payroll)</span>
+            </button>
+            
+            <div class="pt-6 border-t border-white/5 mt-6">
+                <button onclick="switchTab('api')" id="nav-api" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold text-brand-lightBlue hover:bg-white/10 hover:text-white transition duration-200">
+                    <i class="fa-solid fa-gears text-lg"></i>
+                    <span>Pengaturan API</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="p-4 border-t border-white/10 bg-black/10">
+            <span class="block text-[10px] text-slate-400 font-semibold tracking-wider uppercase">Sistem Portal Internal</span>
+            <span class="block text-xs text-brand-accent font-bold mt-1 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Mode Aktif Terkoneksi</span>
+            </span>
+        </div>
+    </aside>
+
+    <!-- MOBILE TOP BAR -->
+    <div class="md:hidden flex flex-col w-full bg-brand-navy text-white">
+        <div class="flex items-center justify-between p-4 border-b border-white/10">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-1 rounded-lg">
+                    <img src="https://res.cloudinary.com/dxvvz7anw/image/upload/v1782403191/copy_of_7ea6f5b6-55a4-4bfb-a7ac-6d506cb3254d_dzjwuo.jpg" 
+                         alt="Logo AMS" 
+                         class="h-6 w-6 object-contain">
+                </div>
+                <span class="text-xs font-black tracking-wider leading-none">AMS INTERNAL</span>
+            </div>
+            
+            <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-white/10 focus:outline-none text-brand-lightBlue hover:text-white transition">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-drawer" class="hidden px-4 py-2 space-y-1 bg-brand-navy border-b border-white/10">
+            <button onclick="switchTabMobile('dashboard')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Dashboard</button>
+            <button onclick="switchTabMobile('karyawan')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Karyawan</button>
+            <button onclick="switchTabMobile('klien')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Klien</button>
+            <button onclick="switchTabMobile('penempatan')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Alokasi</button>
+            <button onclick="switchTabMobile('absensi')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Absensi</button>
+            <button onclick="switchTabMobile('payroll')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block">Payroll</button>
+            <button onclick="switchTabMobile('api')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-brand-lightBlue hover:text-white block border-t border-white/10 mt-2 pt-2">Pengaturan API</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT VIEW WRAPPER -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <!-- Top Sticky Section Title Bar -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between flex-shrink-0">
+            <div>
+                <h1 id="view-title" class="text-xl font-extrabold text-brand-navy">Ringkasan Sistem (Dashboard)</h1>
+                <p id="view-subtitle" class="text-xs text-slate-500 mt-0.5">Pantau kinerja, status karyawan harian, dan integrasi Google Sheet.</p>
+            </div>
+            <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                <div class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-cream border border-brand-lightBlue/30 text-brand-blue" id="api-indicator">
+                    <i class="fa-solid fa-cloud-arrow-up text-brand-accent animate-pulse mr-1"></i> Demo Mode Active
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT PANELS CONTAINER -->
+        <div class="flex-1 p-6 space-y-6">
+
+            <!-- TAB CONTAINER: DASHBOARD -->
+            <div id="tab-dashboard" class="tab-panel space-y-6">
+                <!-- Stat Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Karyawan</span>
+                            <h3 class="text-3xl font-black text-brand-navy" id="stat-total-karyawan">0</h3>
+                            <span class="text-[10px] text-emerald-600 font-bold block"><i class="fa-solid fa-circle-check"></i> Terdaftar Aktif</span>
+                        </div>
+                        <div class="bg-brand-blue/10 text-brand-blue p-4 rounded-xl"><i class="fa-solid fa-users text-2xl"></i></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Klien Aktif</span>
+                            <h3 class="text-3xl font-black text-brand-navy" id="stat-total-klien">0</h3>
+                            <span class="text-[10px] text-brand-blue font-bold block"><i class="fa-solid fa-handshake"></i> Mitra Industri</span>
+                        </div>
+                        <div class="bg-amber-500/10 text-brand-accent p-4 rounded-xl"><i class="fa-solid fa-building-circle-check text-2xl"></i></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Alokasi Kerja</span>
+                            <h3 class="text-3xl font-black text-brand-navy" id="stat-total-alokasi">0</h3>
+                            <span class="text-[10px] text-slate-500 font-medium block">Lokasi Lapangan</span>
+                        </div>
+                        <div class="bg-emerald-500/10 text-emerald-600 p-4 rounded-xl"><i class="fa-solid fa-map-pin text-2xl"></i></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kehadiran Hari Ini</span>
+                            <h3 class="text-3xl font-black text-brand-navy" id="stat-total-absensi">0</h3>
+                            <span class="text-[10px] text-indigo-600 font-bold block"><i class="fa-solid fa-clock-rotate-left"></i> Real-time Log</span>
+                        </div>
+                        <div class="bg-indigo-500/10 text-indigo-600 p-4 rounded-xl"><i class="fa-solid fa-clipboard-user text-2xl"></i></div>
+                    </div>
+                </div>
+
+                <!-- Bottom dashboard row -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Quick Launch Actions -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <h4 class="font-extrabold text-brand-navy text-sm uppercase tracking-wide border-b border-slate-100 pb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-brand-accent"></i>
+                            <span>Aksi Cepat Manajemen</span>
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="openModal('modal-add-karyawan')" class="bg-brand-navy hover:bg-brand-blue text-white rounded-xl p-4 text-center hover:shadow-md transition">
+                                <i class="fa-solid fa-user-plus text-xl block mb-2 text-brand-accent"></i>
+                                <span class="text-xs font-bold">Tambah Karyawan</span>
+                            </button>
+                            <button onclick="openModal('modal-add-absen')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl p-4 text-center hover:shadow-md transition">
+                                <i class="fa-solid fa-file-signature text-xl block mb-2"></i>
+                                <span class="text-xs font-bold">Input Absensi</span>
+                            </button>
+                            <button onclick="openModal('modal-add-klien')" class="bg-slate-100 hover:bg-slate-200 text-brand-navy rounded-xl p-4 text-center transition">
+                                <i class="fa-solid fa-circle-plus text-xl block mb-2 text-brand-blue"></i>
+                                <span class="text-xs font-bold">Tambah Klien</span>
+                            </button>
+                            <button onclick="openModal('modal-add-alokasi')" class="bg-brand-cream hover:bg-slate-200/60 text-brand-blue rounded-xl p-4 text-center transition border border-brand-lightBlue/30">
+                                <i class="fa-solid fa-location-arrow text-xl block mb-2 text-brand-accent"></i>
+                                <span class="text-xs font-bold">Plot Lokasi Kerja</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Location Status Indicators -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm col-span-2 space-y-4">
+                        <h4 class="font-extrabold text-brand-navy text-sm uppercase tracking-wide border-b border-slate-100 pb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-map-location text-brand-accent"></i>
+                            <span>Aktivitas Lokasi Penugasan (Cilincing &amp; Priok)</span>
+                        </h4>
+                        <div class="space-y-3.5" id="dashboard-active-jobs">
+                            <!-- Populated Dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: KARYAWAN -->
+            <div id="tab-karyawan" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                            <input onkeyup="filterTable('table-karyawan-body', this.value)" type="text" placeholder="Cari nama karyawan atau ID..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+                        <button onclick="openModal('modal-add-karyawan')" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-user-plus"></i> Tambah Karyawan Baru
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-brand-navy text-white text-xxs uppercase tracking-wider font-bold">
+                                <tr>
+                                    <th class="px-6 py-4">ID Karyawan</th>
+                                    <th class="px-6 py-4">Nama Lengkap</th>
+                                    <th class="px-6 py-4">NIK (KTP)</th>
+                                    <th class="px-6 py-4">No HP</th>
+                                    <th class="px-6 py-4">Alamat Domisili</th>
+                                    <th class="px-6 py-4">Spesialisasi Kerja</th>
+                                    <th class="px-6 py-4">Status</th>
+                                    <th class="px-6 py-4">Tanggal Gabung</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-karyawan-body" class="divide-y divide-slate-100">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: KLIEN -->
+            <div id="tab-klien" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                            <input onkeyup="filterTable('table-klien-body', this.value)" type="text" placeholder="Cari nama mitra atau PIC..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+                        <button onclick="openModal('modal-add-klien')" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-plus"></i> Tambah Mitra / Klien
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-brand-navy text-white text-xxs uppercase tracking-wider font-bold">
+                                <tr>
+                                    <th class="px-6 py-4">ID Klien</th>
+                                    <th class="px-6 py-4">Nama Perusahaan</th>
+                                    <th class="px-6 py-4">Gudang / Kantor Alamat</th>
+                                    <th class="px-6 py-4">Nama PIC</th>
+                                    <th class="px-6 py-4">Kontak PIC (HP)</th>
+                                    <th class="px-6 py-4">Status Kontrak</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-klien-body" class="divide-y divide-slate-100">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: PENEMPATAN / ALOKASI -->
+            <div id="tab-penempatan" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                            <input onkeyup="filterTable('table-penempatan-body', this.value)" type="text" placeholder="Cari penempatan..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+                        <button onclick="openModal('modal-add-alokasi')" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-map-pin"></i> Tambah Alokasi Kerja
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-brand-navy text-white text-xxs uppercase tracking-wider font-bold">
+                                <tr>
+                                    <th class="px-6 py-4">ID Alokasi</th>
+                                    <th class="px-6 py-4">Nama Karyawan</th>
+                                    <th class="px-6 py-4">Nama Mitra / Klien</th>
+                                    <th class="px-6 py-4">Mulai Ditugaskan</th>
+                                    <th class="px-6 py-4">Posisi Penugasan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-penempatan-body" class="divide-y divide-slate-100">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: ABSENSI -->
+            <div id="tab-absensi" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                            <input onkeyup="filterTable('table-absensi-body', this.value)" type="text" placeholder="Cari log absen..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+                        <button onclick="openModal('modal-add-absen')" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-clipboard-user"></i> Tambah Log Kehadiran
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-brand-navy text-white text-xxs uppercase tracking-wider font-bold">
+                                <tr>
+                                    <th class="px-6 py-4">ID Absen</th>
+                                    <th class="px-6 py-4">Tanggal</th>
+                                    <th class="px-6 py-4">Karyawan</th>
+                                    <th class="px-6 py-4">Jam Masuk</th>
+                                    <th class="px-6 py-4">Jam Keluar</th>
+                                    <th class="px-6 py-4">Kehadiran</th>
+                                    <th class="px-6 py-4">Lokasi / Area</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-absensi-body" class="divide-y divide-slate-100">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: PAYROLL -->
+            <div id="tab-payroll" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="relative flex-1 max-w-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                            <input onkeyup="filterTable('table-payroll-body', this.value)" type="text" placeholder="Cari histori payroll..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+                        <button onclick="openModal('modal-add-payroll')" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-wallet"></i> Tambah Gaji &amp; Slip
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-brand-navy text-white text-xxs uppercase tracking-wider font-bold">
+                                <tr>
+                                    <th class="px-6 py-4">ID Payroll</th>
+                                    <th class="px-6 py-4">Periode</th>
+                                    <th class="px-6 py-4">Nama Karyawan</th>
+                                    <th class="px-6 py-4">Gaji Pokok</th>
+                                    <th class="px-6 py-4">Tunjangan/Lembur</th>
+                                    <th class="px-6 py-4">Potongan Kerja</th>
+                                    <th class="px-6 py-4">Total Bersih</th>
+                                    <th class="px-6 py-4">Status Bayar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-payroll-body" class="divide-y divide-slate-100">
+                                <!-- Populated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER: API SETTINGS -->
+            <div id="tab-api" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl space-y-6">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-brand-navy flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up text-brand-accent"></i>
+                            <span>Konfigurasi API Google Sheets Web App</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Integrasikan dashboard internal ini dengan Google Sheets Anda melalui perantara Google Apps Script yang sudah dideploy sebagai Web App.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">URL Web App Apps Script</label>
+                            <input type="url" id="setting-api-url" placeholder="https://script.google.com/macros/s/XXXXXX/exec" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button onclick="saveApiSettings()" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-3 rounded-xl text-xs flex items-center gap-1.5 shadow transition">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan &amp; Hubungkan
+                            </button>
+                            <button onclick="clearApiSettings()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-4 py-3 rounded-xl text-xs transition">
+                                Putuskan Koneksi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL POPUP: TAMBAH KARYAWAN -->
+    <div id="modal-add-karyawan" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h4 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-user-plus text-brand-accent"></i> Tambah Karyawan Baru</h4>
+                <button onclick="closeModal('modal-add-karyawan')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-add-karyawan" onsubmit="submitForm(event, 'karyawan')" class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Nama Lengkap</label>
+                        <input type="text" id="add-kary-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">NIK (KTP)</label>
+                        <input type="text" id="add-kary-nik" required maxLength="16" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Nomor HP</label>
+                        <input type="tel" id="add-kary-nohp" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Klasifikasi Pekerjaan</label>
+                        <select id="add-kary-kategori" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <option value="Cleaning Service / OB">Cleaning Service / OB</option>
+                            <option value="Freelance / DW Logistic">Freelance / DW Logistic</option>
+                            <option value="Karyawan Admin">Karyawan Admin</option>
+                            <option value="Driver Logistic">Driver Logistic</option>
+                            <option value="Karyawan Produksi / Packing">Karyawan Produksi / Packing</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Alamat Domisili Sekarang</label>
+                    <textarea id="add-kary-alamat" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none h-20 resize-none"></textarea>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-add-karyawan')" class="bg-slate-100 text-slate-600 font-semibold px-4 py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-2.5 rounded-xl">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP: TAMBAH MITRA/KLIEN -->
+    <div id="modal-add-klien" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h4 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-plus text-brand-accent"></i> Tambah Mitra / Klien Baru</h4>
+                <button onclick="closeModal('modal-add-klien')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-add-klien" onsubmit="submitForm(event, 'klien')" class="p-6 space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Nama Perusahaan / Instansi</label>
+                    <input type="text" id="add-klien-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Nama PIC Resmi</label>
+                        <input type="text" id="add-klien-pic" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">No HP PIC</label>
+                        <input type="tel" id="add-klien-nohp" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Alamat Gudang / Kantor Penempatan</label>
+                    <textarea id="add-klien-alamat" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none h-20 resize-none"></textarea>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-add-klien')" class="bg-slate-100 text-slate-600 font-semibold px-4 py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-2.5 rounded-xl">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP: TAMBAH PENEMPATAN / ALOKASI -->
+    <div id="modal-add-alokasi" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h4 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-map-pin text-brand-accent"></i> Plot Alokasi Karyawan</h4>
+                <button onclick="closeModal('modal-add-alokasi')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-add-alokasi" onsubmit="submitForm(event, 'alokasi')" class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Pilih Karyawan</label>
+                        <select id="add-alok-karyawan" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <!-- Populated Dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Pilih Lokasi Mitra / Klien</label>
+                        <select id="add-alok-klien" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <!-- Populated Dynamically -->
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Tanggal Mulai Kontrak</label>
+                        <input type="date" id="add-alok-mulai" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Spesialisasi Jabatan</label>
+                        <input type="text" id="add-alok-posisi" placeholder="Contoh: Operator Forklift" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-add-alokasi')" class="bg-slate-100 text-slate-600 font-semibold px-4 py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-2.5 rounded-xl">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP: INPUT ABSENSI -->
+    <div id="modal-add-absen" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h4 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-clipboard-user text-brand-accent"></i> Input Absen Harian</h4>
+                <button onclick="closeModal('modal-add-absen')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-add-absen" onsubmit="submitForm(event, 'absensi')" class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Karyawan</label>
+                        <select id="add-absen-karyawan" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <!-- Populated Dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Tanggal Absen</label>
+                        <input type="date" id="add-absen-tanggal" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Jam Masuk Kerja</label>
+                        <input type="time" id="add-absen-masuk" value="08:00" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Jam Keluar Kerja</label>
+                        <input type="time" id="add-absen-keluar" value="17:00" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Status Kehadiran</label>
+                        <select id="add-absen-status" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Izin">Izin</option>
+                            <option value="Sakit">Sakit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Lokasi / Area Koordinat</label>
+                        <input type="text" id="add-absen-lokasi" placeholder="Contoh: Dermaga 102 Priok" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-add-absen')" class="bg-slate-100 text-slate-600 font-semibold px-4 py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-2.5 rounded-xl">Log Absensi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP: TAMBAH PAYROLL -->
+    <div id="modal-add-payroll" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h4 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-wallet text-brand-accent"></i> Input Gaji Baru</h4>
+                <button onclick="closeModal('modal-add-payroll')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-add-payroll" onsubmit="submitForm(event, 'payroll')" class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Karyawan</label>
+                        <select id="add-pay-karyawan" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                            <!-- Populated Dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Bulan &amp; Tahun Periode</label>
+                        <input type="text" id="add-pay-periode" placeholder="Contoh: Juli 2026" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Gaji Pokok (Rp)</label>
+                        <input type="number" id="add-pay-pokok" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Tunjangan/Lembur (Rp)</label>
+                        <input type="number" id="add-pay-tunjangan" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Potongan Kerja (Rp)</label>
+                        <input type="number" id="add-pay-potongan" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Status Pembayaran</label>
+                    <select id="add-pay-status" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none bg-white">
+                        <option value="Lunas">Lunas / Sukses</option>
+                        <option value="Pending">Proses / Pending</option>
+                    </select>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-add-payroll')" class="bg-slate-100 text-slate-600 font-semibold px-4 py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" class="bg-brand-navy hover:bg-brand-blue text-white font-bold px-5 py-2.5 rounded-xl">Simpan Transaksi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP SYSTEM (CUSTOM TOAST) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <!-- JAVASCRIPT LOGIC CONTROLLER -->
+    <script>
+        // MEMORY DATABASE FALLBACK
+        let db = {
+            karyawan: [
+                { id: "KARY-001", nama: "Budi Santoso", nik: "3172011212900003", noHp: "081234567890", alamat: "Cilincing, Jakarta Utara", kategori: "Cleaning Service / OB", status: "Aktif", tanggal: "2026-01-10" },
+                { id: "KARY-002", nama: "Siti Aminah", nik: "3172012405950001", noHp: "081987654321", alamat: "Koja, Jakarta Utara", kategori: "Karyawan Admin", status: "Aktif", tanggal: "2026-02-15" },
+                { id: "KARY-003", nama: "Ahmad Hidayat", nik: "3172011508880002", noHp: "088210549907", alamat: "Tanjung Priok, Jakarta Utara", kategori: "Driver Logistic", status: "Aktif", tanggal: "2026-01-05" },
+                { id: "KARY-004", nama: "Rian Hidayatullah", nik: "3172010909990005", noHp: "085711223344", alamat: "Cilincing, Jakarta Utara", kategori: "Freelance / DW Logistic", status: "Aktif", tanggal: "2026-03-01" },
+                { id: "KARY-005", nama: "Dewi Lestari", nik: "3172014811970004", noHp: "081399887766", alamat: "Marunda, Jakarta Utara", kategori: "Karyawan Produksi / Packing", status: "Aktif", tanggal: "2026-03-10" }
+            ],
+            klien: [
+                { id: "KLIN-001", nama: "PT Samudera Logistik Indonesia", alamat: "Kawasan Berikat Nusantara, Marunda", pic: "Bapak Hermawan", noHp: "081299001122", status: "Aktif" },
+                { id: "KLIN-002", nama: "CV Maju Jaya Abadi Warehouse", alamat: "Jl. Raya Pelabuhan No. 12, Tanjung Priok", pic: "Ibu Rina", noHp: "081388776655", status: "Aktif" }
+            ],
+            alokasi: [
+                { id: "ALOK-001", karyawanId: "KARY-003", klienId: "KLIN-001", tanggal: "2026-01-05", posisi: "Driver Wingbox Logistik" },
+                { id: "ALOK-002", karyawanId: "KARY-004", klienId: "KLIN-002", tanggal: "2026-03-01", posisi: "Helper Bongkar Muat Kontainer" }
+            ],
+            absensi: [
+                { id: "ABS-001", tanggal: "2026-07-01", karyawanId: "KARY-003", masuk: "08:00", keluar: "17:00", status: "Hadir", lokasi: "Dermaga 102 Tanjung Priok" },
+                { id: "ABS-002", tanggal: "2026-07-01", karyawanId: "KARY-004", masuk: "08:15", keluar: "17:00", status: "Hadir", lokasi: "Gudang CV Maju Jaya Marunda" }
+            ],
+            payroll: [
+                { id: "PAY-001", periode: "Juli 2026", karyawanId: "KARY-003", pokok: 5000000, tunjangan: 750000, potongan: 100000, status: "Lunas" },
+                { id: "PAY-002", periode: "Juli 2026", karyawanId: "KARY-004", pokok: 3500000, tunjangan: 450000, potongan: 50000, status: "Lunas" }
+            ]
+        };
+
+        // SAFE LOCAL STORAGE GATEWAY
+        let inMemoryApiUrl = "";
+        function safeGetItem(key) {
+            try { return localStorage.getItem(key) || inMemoryApiUrl; } catch (e) { return inMemoryApiUrl; }
+        }
+        function safeSetItem(key, val) {
+            inMemoryApiUrl = val;
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
+        // TABS CONTROLLER
+        const tabTitles = {
+            dashboard: { title: "Ringkasan Sistem (Dashboard)", sub: "Pantau kinerja, status karyawan harian, dan integrasi Google Sheet." },
+            karyawan: { title: "Manajemen Data Karyawan", sub: "Kelola biodata, kategori kerja, dan kualifikasi personel harian." },
+            klien: { title: "Mitra & Perusahaan Klien", sub: "Daftar perusahaan logistik & manufaktur yang bekerjasama." },
+            penempatan: { title: "Alokasi Penempatan Kerja", sub: "Pemetaan personel ke lokasi proyek / gudang penugasan." },
+            absensi: { title: "Kehadiran & Absen Lapangan", sub: "Log kehadiran real-time harian dari area pelabuhan." },
+            payroll: { title: "Rekap Penggajian (Payroll)", sub: "Perhitungan gaji, slip upah, serta status dana keluar." },
+            api: { title: "Pengaturan Sambungan API", sub: "Hubungkan aplikasi ke database Google Sheet Apps Script." }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white/10', 'text-white');
+                btn.classList.add('text-brand-lightBlue');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const navBtn = document.getElementById(`nav-${tabId}`);
+            if (navBtn) navBtn.classList.add('bg-white/10', 'text-white');
+
+            document.getElementById('view-title').innerText = tabTitles[tabId].title;
+            document.getElementById('view-subtitle').innerText = tabTitles[tabId].sub;
+        }
+
+        // Mobile tabs switcher
+        function switchTabMobile(tabId) {
+            switchTab(tabId);
+            document.getElementById('mobile-drawer').classList.add('hidden');
+        }
+
+        // Mobile menu drawer toggler
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-drawer').classList.toggle('hidden');
+        });
+
+        // TABLE RENDERING ENGINES
+        function renderAll() {
+            // Stats Calculations
+            document.getElementById('stat-total-karyawan').innerText = db.karyawan.length;
+            document.getElementById('stat-total-klien').innerText = db.klien.length;
+            document.getElementById('stat-total-alokasi').innerText = db.alokasi.length;
+            document.getElementById('stat-total-absensi').innerText = db.absensi.filter(a => a.status === 'Hadir').length;
+
+            // Karyawan Dropdowns Populating
+            const dropKaryawanOptions = db.karyawan.map(k => `<option value="${k.id}">${k.nama} (${k.id})</option>`).join('');
+            document.getElementById('add-alok-karyawan').innerHTML = dropKaryawanOptions;
+            document.getElementById('add-absen-karyawan').innerHTML = dropKaryawanOptions;
+            document.getElementById('add-pay-karyawan').innerHTML = dropKaryawanOptions;
+
+            // Klien Dropdowns Populating
+            const dropKlienOptions = db.klien.map(kl => `<option value="${kl.id}">${kl.nama}</option>`).join('');
+            document.getElementById('add-alok-klien').innerHTML = dropKlienOptions;
+
+            // Table 1: Karyawan
+            document.getElementById('table-karyawan-body').innerHTML = db.karyawan.map(k => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-bold text-brand-blue">${k.id}</td>
+                    <td class="px-6 py-4 font-semibold text-slate-800">${k.nama}</td>
+                    <td class="px-6 py-4 text-slate-500 font-mono">${k.nik}</td>
+                    <td class="px-6 py-4 text-slate-600">${k.noHp}</td>
+                    <td class="px-6 py-4 max-w-xs truncate">${k.alamat}</td>
+                    <td class="px-6 py-4 font-medium text-brand-navy">${k.kategori}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 text-xxs font-extrabold rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">${k.status}</span></td>
+                    <td class="px-6 py-4 font-semibold text-slate-500">${k.tanggal}</td>
+                </tr>
+            `).join('');
+
+            // Table 2: Klien
+            document.getElementById('table-klien-body').innerHTML = db.klien.map(kl => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-bold text-brand-blue">${kl.id}</td>
+                    <td class="px-6 py-4 font-semibold text-slate-800">${kl.nama}</td>
+                    <td class="px-6 py-4 text-slate-500 max-w-xs truncate">${kl.alamat}</td>
+                    <td class="px-6 py-4 font-semibold text-brand-navy">${kl.pic}</td>
+                    <td class="px-6 py-4 font-mono text-slate-600">${kl.noHp}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 text-xxs font-extrabold rounded-full bg-blue-50 text-brand-blue border border-brand-lightBlue/30">${kl.status}</span></td>
+                </tr>
+            `).join('');
+
+            // Table 3: Alokasi
+            document.getElementById('table-penempatan-body').innerHTML = db.alokasi.map(al => {
+                const kary = db.karyawan.find(k => k.id === al.karyawanId) || { nama: "Tidak Diketahui" };
+                const kli = db.klien.find(k => k.id === al.klienId) || { nama: "Tidak Diketahui" };
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 font-bold text-slate-500">${al.id}</td>
+                        <td class="px-6 py-4 font-semibold text-slate-800">${kary.nama}</td>
+                        <td class="px-6 py-4 font-medium text-brand-blue">${kli.nama}</td>
+                        <td class="px-6 py-4 font-mono text-slate-500">${al.tanggal}</td>
+                        <td class="px-6 py-4"><span class="px-2.5 py-1 text-xxs font-bold bg-slate-100 text-slate-700 rounded-lg">${al.posisi}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Table 4: Absensi
+            document.getElementById('table-absensi-body').innerHTML = db.absensi.map(ab => {
+                const kary = db.karyawan.find(k => k.id === ab.karyawanId) || { nama: "Tidak Diketahui" };
+                const statusColor = ab.status === 'Hadir' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-red-50 text-red-600 border border-red-100';
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 font-bold text-slate-500">${ab.id}</td>
+                        <td class="px-6 py-4 font-mono font-bold text-slate-600">${ab.tanggal}</td>
+                        <td class="px-6 py-4 font-semibold text-slate-800">${kary.nama}</td>
+                        <td class="px-6 py-4 font-mono text-slate-500">${ab.masuk}</td>
+                        <td class="px-6 py-4 font-mono text-slate-500">${ab.keluar}</td>
+                        <td class="px-6 py-4"><span class="px-2.5 py-1 text-xxs font-extrabold rounded-full ${statusColor}">${ab.status}</span></td>
+                        <td class="px-6 py-4 text-brand-blue font-semibold"><i class="fa-solid fa-location-dot text-brand-accent mr-1"></i> ${ab.lokasi}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Table 5: Payroll
+            document.getElementById('table-payroll-body').innerHTML = db.payroll.map(p => {
+                const kary = db.karyawan.find(k => k.id === p.karyawanId) || { nama: "Tidak Diketahui" };
+                const totalClean = p.pokok + p.tunjangan - p.potongan;
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 font-bold text-brand-blue">${p.id}</td>
+                        <td class="px-6 py-4 font-semibold text-slate-500">${p.periode}</td>
+                        <td class="px-6 py-4 font-bold text-slate-800">${kary.nama}</td>
+                        <td class="px-6 py-4 font-mono font-semibold">Rp ${p.pokok.toLocaleString('id-ID')}</td>
+                        <td class="px-6 py-4 font-mono text-emerald-600">+Rp ${p.tunjangan.toLocaleString('id-ID')}</td>
+                        <td class="px-6 py-4 font-mono text-red-500">-Rp ${p.potongan.toLocaleString('id-ID')}</td>
+                        <td class="px-6 py-4 font-mono font-bold text-brand-navy">Rp ${totalClean.toLocaleString('id-ID')}</td>
+                        <td class="px-6 py-4"><span class="px-2.5 py-1 text-xxs font-extrabold rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">${p.status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Dashboard Active Penugasan Widget
+            document.getElementById('dashboard-active-jobs').innerHTML = db.alokasi.slice(0, 3).map(al => {
+                const kary = db.karyawan.find(k => k.id === al.karyawanId) || { nama: "Driver" };
+                const kli = db.klien.find(k => k.id === al.klienId) || { nama: "PT Logistik" };
+                return `
+                    <div class="flex items-center justify-between p-3.5 bg-brand-cream/40 border border-brand-lightBlue/15 rounded-xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-brand-navy text-white p-2.5 rounded-lg flex items-center justify-center"><i class="fa-solid fa-truck"></i></div>
+                            <div>
+                                <h5 class="text-xs font-bold text-brand-navy">${kary.nama}</h5>
+                                <p class="text-[10px] text-slate-400 font-medium">Penugasan: ${al.posisi}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs font-extrabold text-brand-blue">${kli.nama}</span>
+                            <span class="text-[9px] text-emerald-600 font-bold block"><i class="fa-solid fa-circle-check"></i> Aktif Lapangan</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // CUSTOM NOTIFICATION SYSTEM
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-600' : 'bg-red-600';
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+
+            toast.className = `${bgClass} text-white text-xs px-4.5 py-3 rounded-xl shadow-2xl flex items-center space-x-2.5 transform translate-y-2 opacity-0 transition duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i> <span class="font-bold">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Animation Trigger
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Close duration
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // MODALS SHOW/HIDE LOGIC
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Dynamic local search filter engine
+        function filterTable(tbodyId, searchVal) {
+            const rows = document.getElementById(tbodyId).getElementsByTagName('tr');
+            const query = searchVal.toLowerCase();
+            
+            for (let i = 0; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let found = false;
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].innerText.toLowerCase().indexOf(query) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = found ? "" : "none";
+            }
+        }
+
+        // DATA MUTATIONS (ADD / POST TO API)
+        async function submitForm(e, type) {
+            e.preventDefault();
+            const apiUrl = safeGetItem('AMS_API_URL');
+            let payload = { action: "" };
+
+            if (type === 'karyawan') {
+                const newId = `KARY-00${db.karyawan.length + 1}`;
+                payload = {
+                    action: "addKaryawan",
+                    id: newId,
+                    nama: document.getElementById('add-kary-nama').value,
+                    nik: document.getElementById('add-kary-nik').value,
+                    noHp: document.getElementById('add-kary-nohp').value,
+                    alamat: document.getElementById('add-kary-alamat').value,
+                    kategori: document.getElementById('add-kary-kategori').value,
+                    status: "Aktif",
+                    tanggal: new Date().toISOString().split('T')[0]
+                };
+                db.karyawan.push(payload);
+                closeModal('modal-add-karyawan');
+                document.getElementById('form-add-karyawan').reset();
+            } else if (type === 'klien') {
+                const newId = `KLIN-00${db.klien.length + 1}`;
+                payload = {
+                    action: "addKlien",
+                    id: newId,
+                    nama: document.getElementById('add-klien-nama').value,
+                    alamat: document.getElementById('add-klien-alamat').value,
+                    pic: document.getElementById('add-klien-pic').value,
+                    noHp: document.getElementById('add-klien-nohp').value,
+                    status: "Aktif"
+                };
+                db.klien.push(payload);
+                closeModal('modal-add-klien');
+                document.getElementById('form-add-klien').reset();
+            } else if (type === 'alokasi') {
+                const newId = `ALOK-00${db.alokasi.length + 1}`;
+                payload = {
+                    action: "addAlokasi",
+                    id: newId,
+                    karyawanId: document.getElementById('add-alok-karyawan').value,
+                    klienId: document.getElementById('add-alok-klien').value,
+                    tanggal: document.getElementById('add-alok-mulai').value,
+                    posisi: document.getElementById('add-alok-posisi').value
+                };
+                db.alokasi.push(payload);
+                closeModal('modal-add-alokasi');
+                document.getElementById('form-add-alokasi').reset();
+            } else if (type === 'absensi') {
+                const newId = `ABS-00${db.absensi.length + 1}`;
+                payload = {
+                    action: "addAbsen",
+                    id: newId,
+                    karyawanId: document.getElementById('add-absen-karyawan').value,
+                    tanggal: document.getElementById('add-absen-tanggal').value,
+                    masuk: document.getElementById('add-absen-masuk').value,
+                    keluar: document.getElementById('add-absen-keluar').value,
+                    status: document.getElementById('add-absen-status').value,
+                    lokasi: document.getElementById('add-absen-lokasi').value
+                };
+                db.absensi.push(payload);
+                closeModal('modal-add-absen');
+                document.getElementById('form-add-absen').reset();
+            } else if (type === 'payroll') {
+                const newId = `PAY-00${db.payroll.length + 1}`;
+                payload = {
+                    action: "addPayroll",
+                    id: newId,
+                    karyawanId: document.getElementById('add-pay-karyawan').value,
+                    periode: document.getElementById('add-pay-periode').value,
+                    pokok: parseInt(document.getElementById('add-pay-pokok').value),
+                    tunjangan: parseInt(document.getElementById('add-pay-tunjangan').value),
+                    potongan: parseInt(document.getElementById('add-pay-potongan').value),
+                    status: document.getElementById('add-pay-status').value
+                };
+                db.payroll.push(payload);
+                closeModal('modal-add-payroll');
+                document.getElementById('form-add-payroll').reset();
+            }
+
+            renderAll();
+            showToast("Sukses menambahkan data baru!");
+
+            // REAL-TIME POST SYNC INTEGRATION WITH APPS SCRIPT
+            if (apiUrl) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    showToast("Database Google Sheets Berhasil Tersinkronisasi!");
+                } catch (err) {
+                    console.error("Sinkronisasi gagal, namun data lokal aman:", err);
+                }
+            }
+        }
+
+        // API CONNECTION LOGIC MANAGER
+        function saveApiSettings() {
+            const urlVal = document.getElementById('setting-api-url').value.trim();
+            if (urlVal) {
+                safeSetItem('AMS_API_URL', urlVal);
+                document.getElementById('api-indicator').innerHTML = `<i class="fa-solid fa-link text-emerald-400 mr-1 animate-pulse"></i> API Active &amp; Live Sync`;
+                showToast("Koneksi API Sukses Tersimpan!");
+                fetchDatabaseData(urlVal); // fetch dynamic tables
+            } else {
+                showToast("URL API Tidak Boleh Kosong!", "error");
+            }
+        }
+
+        function clearApiSettings() {
+            safeSetItem('AMS_API_URL', '');
+            document.getElementById('setting-api-url').value = '';
+            document.getElementById('api-indicator').innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-brand-accent animate-pulse mr-1"></i> Demo Mode Active`;
+            showToast("Sambungan API Google Sheet Diputus!");
+        }
+
+        // FETCH DATA FROM GOOGLE SHEETS
+        async function fetchDatabaseData(url) {
+            if (!url) return;
+            showToast("Sedang sinkronisasi data dari Google Sheets...");
+            const actions = ['getKaryawan', 'getKlien', 'getAlokasi', 'getAbsensi', 'getPayroll'];
+            // Dynamic loader to update DB state from spreadsheet
+            try {
+                // To keep it simple, we do parallel fetch for all sheets
+                for (let act of actions) {
+                    const res = await fetch(`${url}?action=${act}`);
+                    const json = await res.json();
+                    if (json.status === 'success' && json.data.length > 0) {
+                        const targetKey = act.replace('get', '').toLowerCase();
+                        db[targetKey] = json.data;
+                    }
+                }
+                renderAll();
+                showToast("Semua data Google Sheets Berhasil Dimuat!");
+            } catch (err) {
+                console.warn("Gagal fetch API (mungkin CORS / Apps script butuh dipublikasi):", err);
+            }
+        }
+
+        // INITIALIZER ON BOOT
+        window.onload = function () {
+            // Load saved connection url
+            const savedUrl = safeGetItem('AMS_API_URL');
+            if (savedUrl) {
+                document.getElementById('setting-api-url').value = savedUrl;
+                document.getElementById('api-indicator').innerHTML = `<i class="fa-solid fa-link text-emerald-400 mr-1 animate-pulse"></i> API Active &amp; Live Sync`;
+                fetchDatabaseData(savedUrl);
+            }
+            // Set default date picker
+            document.getElementById('add-absen-tanggal').value = new Date().toISOString().split('T')[0];
+            
+            // Build visual list
+            renderAll();
+            switchTab('dashboard');
+        };
+    </script>
+</body>
+</html>
